@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iiko Sales Analysis Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="#top">iiko Sales Analysis</a>
+    <div class="navbar-nav">
+      <a class="nav-link" href="#summary">Summary</a>
+      <a class="nav-link" href="#weekdays">Weekdays</a>
+      <a class="nav-link" href="#gallery">Charts</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero text-white py-5">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Restaurant daily orders, 2017 to 2019</h1>
+    <p class="lead mb-0">Summary statistics computed by the Python, C, C++, Bash, Rust and Go tools in this project.</p>
+  </div>
+</header>
+
+<main class="container py-4">
+  <section id="summary" class="mb-5">
+    <h2 class="h4 mb-3">Summary</h2>
+    <div class="row g-3" id="kpis"></div>
+  </section>
+
+  <section id="weekdays" class="mb-5">
+    <h2 class="h4 mb-3">Average orders by weekday</h2>
+    <div class="card shadow-sm p-3">
+      <div class="bars" id="bars" aria-label="Bar chart of average orders by weekday"></div>
+      <div class="table-responsive mt-3">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead><tr><th>Weekday</th><th class="text-end">Mean orders per day</th></tr></thead>
+          <tbody id="wd-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="mb-5">
+    <h2 class="h4 mb-1">Charts</h2>
+    <p class="text-secondary small mb-3">All 56 figures from the notebook. Badge shows 2D or 3D.</p>
+    <div class="row g-3">
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_01.png" class="card-img-top" alt="Daily orders, 2017 to 2019" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Daily orders, 2017 to 2019</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_02.png" class="card-img-top" alt="Average orders by day of week (error bar = 1 std)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Average orders by day of week (error bar = 1 std)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_03.png" class="card-img-top" alt="Order spread by month (box plot)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Order spread by month (box plot)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_04.png" class="card-img-top" alt="Share of days by type" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Share of days by type</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_05.png" class="card-img-top" alt="Heat map: mean orders by weekday and month" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Heat map: mean orders by weekday and month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_06.png" class="card-img-top" alt="Distribution of daily orders" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Distribution of daily orders</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_07.png" class="card-img-top" alt="Average daily orders per month, by year" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Average daily orders per month, by year</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_08.png" class="card-img-top" alt="Stacked area: average orders by weekday across the year" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Stacked area: average orders by weekday across the year</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_09.png" class="card-img-top" alt="3D scatter: season, weekday and orders" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D scatter: season, weekday and orders</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_10.png" class="card-img-top" alt="3D surface: mean orders by week and weekday (3-week smoothed)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D surface: mean orders by week and weekday (3-week smoothed)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_11.png" class="card-img-top" alt="3D bars: mean orders by month and weekday" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D bars: mean orders by month and weekday</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_12.png" class="card-img-top" alt="3D trajectory of daily orders over time" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D trajectory of daily orders over time</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_13.png" class="card-img-top" alt="Test period: actual vs predicted" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Test period: actual vs predicted</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_14.png" class="card-img-top" alt="Residuals (actual minus predicted)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Residuals (actual minus predicted)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_15.png" class="card-img-top" alt="Feature importance" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Feature importance</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_16.png" class="card-img-top" alt="Partial dependence: day of week" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Partial dependence: day of week</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_17.png" class="card-img-top" alt="Test R2 as trees are added" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Test R2 as trees are added</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_18.png" class="card-img-top" alt="Forecast of daily orders" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Forecast of daily orders</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_19.png" class="card-img-top" alt="Forecast: average orders by weekday (test period)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Forecast: average orders by weekday (test period)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_20.png" class="card-img-top" alt="3D bars: forecast by month and weekday" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D bars: forecast by month and weekday</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_21.png" class="card-img-top" alt="Autocorrelation of daily orders (red = significant)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Autocorrelation of daily orders (red = significant)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_22.png" class="card-img-top" alt="Seasonal decomposition of daily orders (period = 7 days)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Seasonal decomposition of daily orders (period = 7 days)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_23.png" class="card-img-top" alt="Calendar heat map: daily orders, 2018" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Calendar heat map: daily orders, 2018</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_24.png" class="card-img-top" alt="Mean orders by day type (95% CI)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Mean orders by day type (95% CI)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_25.png" class="card-img-top" alt="Test error by weekday (mean absolute error)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Test error by weekday (mean absolute error)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_26.png" class="card-img-top" alt="3D view: where the test errors occur" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D view: where the test errors occur</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_27.png" class="card-img-top" alt="Forecast orders: months (outer) and weekdays (inner)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Forecast orders: months (outer) and weekdays (inner)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_28.png" class="card-img-top" alt="Simulated total orders for the test period" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Simulated total orders for the test period</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_29.png" class="card-img-top" alt="Fan chart: simulated daily orders" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Fan chart: simulated daily orders</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_30.png" class="card-img-top" alt="Monte Carlo convergence: running mean of the period total" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Monte Carlo convergence: running mean of the period total</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_31.png" class="card-img-top" alt="Scenario analysis: total orders with 5-95% range" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Scenario analysis: total orders with 5-95% range</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_32.png" class="card-img-top" alt="Tornado: change in period total for a -/+10% change in each part" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Tornado: change in period total for a -/+10% change in each part</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_33.png" class="card-img-top" alt="3D: simulated daily order paths (200 runs, every 4th shown)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D: simulated daily order paths (200 runs, every 4th shown)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_34.png" class="card-img-top" alt="3D simulation: median surface with 5th (red) and 95th (blue) percentiles" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D simulation: median surface with 5th (red) and 95th (blue) percentiles</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_35.png" class="card-img-top" alt="3D scatter: outcome by demand level and percentile" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D scatter: outcome by demand level and percentile</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_36.png" class="card-img-top" alt="3D bars: probability of exceeding a target total" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D bars: probability of exceeding a target total</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_37.png" class="card-img-top" alt="Violin plot: orders by weekday" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Violin plot: orders by weekday</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_38.png" class="card-img-top" alt="ECDF of daily orders" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">ECDF of daily orders</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_39.png" class="card-img-top" alt="QQ plot: daily orders vs normal" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">QQ plot: daily orders vs normal</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_40.png" class="card-img-top" alt="Hexbin: orders against day of year" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Hexbin: orders against day of year</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_41.png" class="card-img-top" alt="Filled contour: mean orders by week and weekday" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Filled contour: mean orders by week and weekday</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_42.png" class="card-img-top" alt="Bubble chart: monthly mean vs spread (size = days)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Bubble chart: monthly mean vs spread (size = days)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_43.png" class="card-img-top" alt="Radar: weekday profile (1 = busiest day)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Radar: weekday profile (1 = busiest day)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_44.png" class="card-img-top" alt="Polar bars: average orders by month" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Polar bars: average orders by month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_45.png" class="card-img-top" alt="Waterfall: deviation of each weekday from the weekly average" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Waterfall: deviation of each weekday from the weekly average</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_46.png" class="card-img-top" alt="Lollipop: busiest public-holiday days" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Lollipop: busiest public-holiday days</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_47.png" class="card-img-top" alt="Pair grid of key variables" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Pair grid of key variables</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_48.png" class="card-img-top" alt="Step line with error band: 7-day mean" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-secondary mb-2">2D</span>
+          <p class="card-text small mb-0">Step line with error band: 7-day mean</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_49.png" class="card-img-top" alt="3D wireframe: mean orders by week and weekday" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D wireframe: mean orders by week and weekday</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_50.png" class="card-img-top" alt="3D surface with projected contours" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D surface with projected contours</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_51.png" class="card-img-top" alt="3D stem: orders on public-holiday days" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D stem: orders on public-holiday days</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_52.png" class="card-img-top" alt="3D triangulated surface: orders by day of year and year" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D triangulated surface: orders by day of year and year</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_53.png" class="card-img-top" alt="3D quiver: day-to-day change in orders (green up, red down)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D quiver: day-to-day change in orders (green up, red down)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_54.png" class="card-img-top" alt="3D ribbons: weekday profile for selected weeks" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D ribbons: weekday profile for selected weeks</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_55.png" class="card-img-top" alt="3D bars: monthly mean orders by year" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D bars: monthly mean orders by year</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <img src="fig_56.png" class="card-img-top" alt="3D regression plane (orders vs trend and weekday)" loading="lazy">
+        <div class="card-body">
+          <span class="badge text-bg-primary mb-2">3D</span>
+          <p class="card-text small mb-0">3D regression plane (orders vs trend and weekday)</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-top py-3 text-center small text-secondary">
+  Original example by Semyon Fudov (MIT), part of iiko-api. Figures generated from sales_train.csv.
+</footer>
+
+<script src="stats.js"></script>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

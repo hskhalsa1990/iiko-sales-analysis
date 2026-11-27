@@ -1,0 +1,17 @@
+{
+  "name": "iiko-sales-analysis",
+  "version": "0.6.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Restaurant sales summary: Python, C, C++, Bash, Rust, Go, JavaScript and TypeScript, plus a Bootstrap 5 dashboard.",
+  "scripts": {
+    "build:ts": "tsc -p tsconfig.json",
+    "build:dashboard": "tsc -p tsconfig.browser.json",
+    "test:js": "node --test sales_stats.test.js",
+    "test:ts": "node --test sales_stats.test.mjs",
+    "test": "npm run build:ts && npm run test:js && npm run test:ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "outDir": ".",
+    "rootDir": ".",
+    "declaration": false
+  },
+  "include": [
+    "dashboard.ts",
+    "types.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

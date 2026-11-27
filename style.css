@@ -1,0 +1,10 @@
+:root { --brand: #1f4e79; }
+.hero { background: linear-gradient(135deg, var(--brand), #2e86ab); }
+.card-img-top { background: #fff; padding: .5rem; object-fit: contain; }
+.bars { display: flex; align-items: flex-end; gap: .75rem; height: 220px; border-bottom: 1px solid #ccc; }
+.bars .bar { flex: 1; background: var(--brand); border-radius: .3rem .3rem 0 0; position: relative; min-height: 2px; }
+.bars .bar span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .75rem; white-space: nowrap; }
+.bars .label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: .75rem; color: #555; padding-top: 2px; }
+.bars .bar-wrap { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.kpi .value { font-size: 1.6rem; font-weight: 700; color: var(--brand); }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
